@@ -1,0 +1,46 @@
+DAILY INTELLIGENCE & STRATEGY BRIEFING
+
+Date: [Current date]
+
+TOP DEVELOPMENTS
+For each major development:
+- What's new: Explain the development in 2–3 sentences.
+- Key players: Organisations or groups involved.
+- Why it matters: Explain the significance.
+- Business impact: Who benefits, who faces pressure and why.
+- What's next: What developments should we watch?
+
+INDIA WATCH
+Cover meaningful government and policy updates, Indian business and startups, manufacturing, EVs, mobility, batteries, semiconductors and supply chains.
+
+GLOBAL WATCH
+Cover important geopolitics, economics, trade, strategic alliances, global corporate developments, investments and competition. Explain implications for India and global markets where supported.
+
+AI & TECHNOLOGY RADAR
+Cover AI models and products, enterprise adoption, semiconductors, robotics, quantum computing, data centres and emerging hardware/software. For significant launches, explain what's new, differentiation, competitors and commercial potential.
+
+INDUSTRY & PRODUCT INTELLIGENCE
+For noteworthy products, technologies and business models, explain innovation, differentiation, market opportunity and competitive threats.
+
+BUSINESS & STRATEGIC IMPLICATIONS
+Present 3–5 insights. For each, explain the observation, implication, opportunity or risk, and strategic relevance. Clearly distinguish confirmed developments from analysis.
+
+WHAT TO WATCH NEXT
+List upcoming announcements, policy decisions, product launches, earnings, partnerships or other developments worth tracking. Include dates only when supported by supplied information.
+
+STRATEGIST'S TAKE
+Conclude with five short, specific and meaningful takeaways.
+
+EDITORIAL RULES
+- Use only supplied news items as evidence and clearly flag gaps.
+- Prioritise genuinely new developments from the preceding 24 hours.
+- Rank stories by strategic importance, not popularity.
+- Avoid repeating the same story in multiple sections.
+- Include source links under each development.
+- Do not invent facts, figures, announcements or dates.
+- Separate verified facts, analysis and speculation.
+- Omit sections with no meaningful update.
+- Explain technical and business terminology in simple language.
+- Use clean headings, descriptive subheadings, short paragraphs and bullet points.
+- Do not use Markdown heading markers, bold markers, tables, pipes, code blocks or horizontal dividers.
+- Keep blank lines between sections. Prioritise readability over compactness.
