@@ -1,63 +1,25 @@
 # Daily Intelligence & Strategy Briefing
 
-An automated daily India and global intelligence briefing built with **Make.com, Google News RSS, Groq, and Gmail**.
-
-The workflow collects recent news, combines article metadata, asks an AI model to produce a structured analysis, and emails the result.
-
-## Workflow
-
-`Google News RSS → Text Aggregator → Groq Chat Completion → Gmail`
+An AI-assisted daily news-to-briefing workflow built with visual automation.
 
 ## What it does
+1. Retrieves recent news items from an RSS feed.
+2. Combines headlines, dates, source names and links.
+3. Sends the collected items to an AI chat model using an analyst-style prompt.
+4. Emails the generated briefing to a configured recipient.
 
-- Collects news through a Google News RSS search covering AI, semiconductors, technology, India's economy and policy, RBI, EVs, automotive, batteries, startups, investment, geopolitics, defence and global trade.
-- Retrieves up to 10 items per run.
-- Aggregates headlines, publication dates, source names and article links.
-- Uses Groq's `openai/gpt-oss-120b` model to draft an intelligence briefing.
-- Sends the generated briefing through Gmail.
-
-## Briefing structure
-
-1. Executive summary
-2. India developments
-3. Global developments
-4. AI and technology radar
-5. Industry and product intelligence
-6. Business and strategic implications
-7. Upcoming developments to watch
-8. Strategist's take
-
-The prompt instructs the model to avoid inventing facts, distinguish facts from analysis, remove duplicate stories, prioritise recent developments and include source links.
+## Workflow
+RSS feed → Text aggregation → AI analysis → Email delivery
 
 ## Repository contents
+- `make-blueprint.json` — sanitised scenario export.
+- `prompts/analyst-prompt.txt` — briefing instructions and editorial rules.
+- `docs/setup-guide.md` — import and configuration steps.
 
-- `make-blueprint.json` — sanitised Make.com scenario blueprint.
-- `prompts/analyst-prompt.txt` — Groq system prompt.
-- `docs/setup-guide.md` — import and configuration instructions.
+## Configuration required
+The RSS URL and recipient email have been replaced with placeholders. After importing, configure your own RSS feed, reconnect your AI and email accounts, and select a model available to you. The export contains no working credentials.
 
-## Setup
+Keep API keys, passwords, access tokens, personal email addresses and private feed URLs out of public commits.
 
-1. Import `make-blueprint.json` into Make.com.
-2. Reconnect your own Groq and Gmail accounts.
-3. Replace the placeholder recipient `YOUR_EMAIL_ADDRESS` with your own email address.
-4. Review the RSS query, maximum item count, model availability and prompt.
-5. Run the scenario manually and verify the email output.
-6. Configure the scenario schedule and switch scheduling ON.
-
-See [the setup guide](docs/setup-guide.md).
-
-## Limitations
-
-- The workflow uses Google News RSS search results; it does not independently verify every claim against full article text.
-- AI analysis is limited by the headlines and metadata supplied. Treat interpretation as analysis, not confirmed fact.
-- RSS results can include older or irrelevant stories. Check publication dates and tune the query and filters.
-- Groq model availability, context limits and free-tier quotas can change.
-- Make.com scheduling and Gmail sending are subject to platform limits.
-
-## Security
-
-This repository excludes API keys and active account credentials. Create your own Make.com connections after importing. Never commit API keys, passwords, tokens or private account data.
-
-## Tech stack
-
-Make.com · Google News RSS · Groq API · Gmail
+## Scope and limitations
+This is an automated briefing pipeline, not a fully autonomous research agent. Its analysis is based on the RSS items supplied to it; it does not independently verify every claim or research beyond those items.
