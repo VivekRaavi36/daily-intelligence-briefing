@@ -1,0 +1,732 @@
+{
+  "name": "Daily Intelligence & Strategy Briefing",
+  "flow": [
+    {
+      "id": 1,
+      "module": "rss:ActionReadArticles",
+      "version": 4,
+      "parameters": {
+        "include": []
+      },
+      "mapper": {
+        "url": "YOUR_RSS_FEED_URL",
+        "username": "",
+        "password": "",
+        "filterDateFrom": "",
+        "filterDateTo": "",
+        "maxResults": "10",
+        "gzip": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "e4c0a9078b02544a",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {},
+        "parameters": [
+          {
+            "name": "include",
+            "type": "select",
+            "label": "Process RSS fields",
+            "multiple": true,
+            "validate": {
+              "enum": [
+                "google-merchant-center",
+                "itunes"
+              ]
+            }
+          }
+        ],
+        "expect": [
+          {
+            "name": "url",
+            "type": "url",
+            "label": "URL",
+            "required": true
+          },
+          {
+            "name": "username",
+            "type": "text",
+            "label": "User name"
+          },
+          {
+            "name": "password",
+            "type": "password",
+            "label": "Password"
+          },
+          {
+            "name": "filterDateFrom",
+            "type": "date",
+            "label": "Date from"
+          },
+          {
+            "name": "filterDateTo",
+            "type": "date",
+            "label": "Date to "
+          },
+          {
+            "name": "maxResults",
+            "type": "number",
+            "label": "Maximum number of returned items",
+            "required": true
+          },
+          {
+            "name": "gzip",
+            "type": "boolean",
+            "label": "Request compressed content",
+            "required": true
+          }
+        ],
+        "interface": [
+          {
+            "name": "title",
+            "type": "text",
+            "label": "Title"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "label": "Description"
+          },
+          {
+            "name": "summary",
+            "type": "text",
+            "label": "Summary"
+          },
+          {
+            "name": "author",
+            "type": "text",
+            "label": "Author"
+          },
+          {
+            "name": "url",
+            "type": "url",
+            "label": "URL"
+          },
+          {
+            "name": "dateUpdated",
+            "type": "date",
+            "label": "Date updated"
+          },
+          {
+            "name": "dateCreated",
+            "type": "date",
+            "label": "Date created"
+          },
+          {
+            "name": "comments",
+            "type": "url",
+            "label": "Comments"
+          },
+          {
+            "name": "image",
+            "type": "collection",
+            "label": "Image",
+            "spec": [
+              {
+                "name": "title",
+                "label": "Name",
+                "type": "text"
+              },
+              {
+                "name": "url",
+                "label": "URL",
+                "type": "url"
+              }
+            ]
+          },
+          {
+            "name": "categories",
+            "type": "array",
+            "label": "Categories",
+            "spec": {
+              "type": "text"
+            }
+          },
+          {
+            "name": "source",
+            "type": "collection",
+            "label": "Source",
+            "spec": [
+              {
+                "name": "title",
+                "label": "Name",
+                "type": "text"
+              },
+              {
+                "name": "url",
+                "label": "URL",
+                "type": "url"
+              }
+            ]
+          },
+          {
+            "name": "enclosures",
+            "type": "array",
+            "label": "Enclosures",
+            "spec": [
+              {
+                "name": "url",
+                "label": "URL",
+                "type": "url"
+              },
+              {
+                "name": "type",
+                "label": "Type",
+                "type": "text"
+              },
+              {
+                "name": "length",
+                "label": "Length",
+                "type": "number"
+              }
+            ]
+          },
+          {
+            "name": "rssFields",
+            "label": "RSS fields",
+            "help": "Other RSS fields. All values are in text format.",
+            "type": "collection",
+            "spec": [
+              {
+                "name": "title",
+                "label": "title",
+                "type": "text"
+              },
+              {
+                "name": "link",
+                "label": "link",
+                "type": "text"
+              },
+              {
+                "name": "guid",
+                "label": "guid",
+                "type": "text"
+              },
+              {
+                "name": "pubdate",
+                "label": "pubdate",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "label": "description",
+                "type": "text"
+              },
+              {
+                "name": "source",
+                "label": "source",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "module": "util:TextAggregator",
+      "version": 1,
+      "parameters": {
+        "rowSeparator": "\n",
+        "feeder": 1
+      },
+      "mapper": {
+        "value": "CATEGORY: News feed\nHEADLINE: {{1.title}}\nPUBLISHED: {{1.dateCreated}}\nSOURCE LINK: {{1.url}}\nSOURCE: {{1.source.title}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "91cc5029d68c6986",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "rowSeparator": {
+              "label": "New row"
+            }
+          },
+          "extra": {
+            "feeder": {
+              "label": "RSS - Retrieve RSS feed items [1]"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "rowSeparator",
+            "type": "select",
+            "label": "Row separator",
+            "validate": {
+              "enum": [
+                "\n",
+                "\t",
+                "other"
+              ]
+            }
+          }
+        ],
+        "expect": [
+          {
+            "name": "value",
+            "type": "text",
+            "label": "Text"
+          }
+        ],
+        "advanced": true
+      }
+    },
+    {
+      "id": 11,
+      "module": "groq:chatCompletion",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": 0
+      },
+      "mapper": {
+        "model": "openai/gpt-oss-120b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "# DAILY INDIA & GLOBAL INTELLIGENCE BRIEFING\n**Date:** [Current date]\n\n## 1. TOP DEVELOPMENTS\n\n### 1.1 [Clear headline describing the development]\n- **What's new:** Explain the development in 2–3 sentences.\n- **Key players:** Companies, governments or organisations involved.\n- **Why it matters:** Explain the significance.\n- **Business impact:** Who benefits, who faces pressure and why.\n- **What's next:** What developments should we watch?\n\n### 1.2 [Next major development]\nUse the same structure.\n\n## 2. INDIA WATCH 🇮🇳\n\n### Government & Policy\n- **New update:** What has happened?\n- **Significance:** What does it mean for India?\n- **Impact:** Which industries or stakeholders are affected?\n\n### Indian Business & Startups\n- New investments, partnerships, acquisitions and business strategies.\n- New market entrants and emerging competitors.\n- Major corporate developments.\n\n### Manufacturing, EV & Mobility\n- Automotive and EV developments.\n- Battery technology and semiconductor manufacturing.\n- Supply chains, industrial policy and manufacturing investments.\n\n## 3. GLOBAL WATCH 🌍\n\n### Geopolitics & Economics\n- Important international developments.\n- Trade policies, strategic alliances and economic shifts.\n- Implications for India and global markets.\n\n### Global Corporate Developments\n- Major company announcements.\n- Investments, competition and market expansion.\n- Changes in business strategy.\n\n## 4. AI & TECHNOLOGY RADAR\n\n### Artificial Intelligence\n- New model releases and capabilities.\n- AI products, platforms and enterprise adoption.\n- Competition between major AI companies.\n\n### Emerging Technology\n- Semiconductors, robotics, quantum computing and data centres.\n- New hardware, software and infrastructure developments.\n\nFor significant launches, explain:\n- What is new?\n- What makes it different?\n- Who are its competitors?\n- What is its commercial potential?\n\n## 5. INDUSTRY & PRODUCT INTELLIGENCE\n\nHighlight noteworthy products, technologies and business models.\n\nFor each:\n- **Product / Company:**\n- **Innovation:** What is new?\n- **Differentiation:** Why does it stand out?\n- **Market opportunity:** Where could it grow?\n- **Competitive threat:** Who could be affected?\n\n## 6. BUSINESS & STRATEGIC IMPLICATIONS\n\nPresent 3–5 important insights.\n\nFor each:\n- **Observation:** What trend is emerging?\n- **Implication:** What could happen next?\n- **Opportunity / Risk:** Who could benefit or lose?\n- **Strategic relevance:** Why should businesses, investors or policymakers care?\n\nClearly distinguish confirmed developments from your own analysis.\n\n## 7. WHAT TO WATCH NEXT\n\nList upcoming announcements, policy decisions, product launches, earnings, partnerships or other developments worth tracking.\n\nInclude dates only when supported by the supplied information.\n\n## 8. STRATEGIST'S TAKE\n\nConclude with the five most important takeaways from the day's developments.\n\nKeep each takeaway short, specific and meaningful.\n\n---\n\n### EDITORIAL RULES\n- Use clean headings, subheadings and bullet points.\n- Avoid large tables and long blocks of text.\n- Keep paragraphs short and readable.\n- Explain technical and business terminology in simple language.\n- Prioritise genuinely new developments from the preceding 24 hours.\n- Rank stories by strategic importance.\n- Avoid repeating the same story in multiple sections.\n- Include the original source link under each development.\n- Do not invent facts, figures, announcements or dates.\n- Separate verified facts, analysis and speculation.\n- If a section has no meaningful update, omit it or state that no major update was found.\n- Provide detailed analysis without unnecessary length.\n- The final output should resemble a professional intelligence newsletter, not an academic report.\nFINAL OUTPUT STYLE — STRICTLY FOLLOW\n\nWrite the briefing in clean, naturally formatted prose.\n\nDo NOT use:\n- Markdown heading symbols such as #, ## or ###\n- Markdown bold markers such as ** or __\n- Horizontal divider characters such as --- or ***\n- Markdown tables or pipe characters |\n- Code blocks or backticks\n\nUse this structure instead:\n\nDAILY INTELLIGENCE & STRATEGY BRIEFING\nDate: [Date]\n\nEXECUTIVE SUMMARY\n\nA short introductory overview.\n\n1. INDIA — KEY DEVELOPMENTS\n\nSemiconductor manufacturing — India's domestic ambitions\n\n• What's new: ...\n• Why it matters: ...\n• Business impact: ...\n• What to watch: ...\n\n2. GLOBAL — KEY DEVELOPMENTS\n\nUse the same clear structure.\n\n3. AI & TECHNOLOGY\n\nUse descriptive subheadings and concise bullet points.\n\n4. INDUSTRY & PRODUCT INTELLIGENCE\n\nUse descriptive subheadings and concise bullet points.\n\n5. BUSINESS & STRATEGIC IMPLICATIONS\n\n• Observation: ...\n• Implication: ...\n• Opportunity: ...\n• Risk: ...\n\n6. UPCOMING DEVELOPMENTS TO WATCH\n\n7. STRATEGIST'S TAKE\n\nList the five most important conclusions.\n\nFORMATTING:\n- Use plain, descriptive section headings.\n- Put each development on a separate section.\n- Use short paragraphs and bullet points.\n- Keep a blank line between sections.\n- Place source links separately under each development.\n- Never use tables.\n- Never expose Markdown formatting characters.\n- Prioritise readability over compactness."
+          },
+          {
+            "role": "user",
+            "content": "Analyse the following news items and prepare today's intelligence briefing. Use only the supplied items as evidence, and clearly flag any gaps.{{7.text}}"
+          }
+        ],
+        "max_tokens": "8192",
+        "temperature": "0.3",
+        "response_format": "text"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "cd28d1a8e578f10c",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "Reconnect your own account after importing",
+              "data": {
+                "scoped": "true",
+                "connection": "RECONNECT"
+              }
+            }
+          },
+          "expect": {
+            "model": {
+              "mode": "chose",
+              "label": "openai/gpt-oss-120b"
+            },
+            "messages": {
+              "mode": "chose",
+              "items": [
+                {
+                  "role": {
+                    "mode": "chose",
+                    "label": "System"
+                  }
+                },
+                {
+                  "role": {
+                    "mode": "chose",
+                    "label": "User"
+                  }
+                }
+              ]
+            },
+            "response_format": {
+              "mode": "chose",
+              "label": "Text"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:groq",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "model",
+            "type": "select",
+            "label": "Model",
+            "required": true
+          },
+          {
+            "name": "messages",
+            "type": "array",
+            "label": "Messages",
+            "required": true,
+            "spec": [
+              {
+                "name": "role",
+                "type": "select",
+                "label": "Role",
+                "options": [
+                  {
+                    "label": "System",
+                    "value": "system"
+                  },
+                  {
+                    "label": "User",
+                    "value": "user"
+                  },
+                  {
+                    "label": "Assistant",
+                    "value": "assistant"
+                  }
+                ]
+              },
+              {
+                "name": "content",
+                "type": "text",
+                "label": "Content"
+              }
+            ]
+          },
+          {
+            "name": "max_tokens",
+            "type": "number",
+            "label": "Max tokens returned"
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "label": "Temperature"
+          },
+          {
+            "name": "response_format",
+            "type": "select",
+            "label": "Response Format",
+            "validate": {
+              "enum": [
+                "text",
+                "json_object"
+              ]
+            }
+          },
+          {
+            "name": "top_p",
+            "type": "number",
+            "label": "Top P"
+          },
+          {
+            "name": "frequency_penalty",
+            "type": "number",
+            "label": "Frequency Penalty"
+          },
+          {
+            "name": "seed",
+            "type": "number",
+            "label": "Seed"
+          }
+        ],
+        "advanced": true
+      }
+    },
+    {
+      "id": 12,
+      "module": "google-email:sendAnEmail",
+      "version": 4,
+      "parameters": {
+        "__IMTCONN__": 0
+      },
+      "mapper": {
+        "to": [
+          "YOUR_EMAIL_ADDRESS"
+        ],
+        "subject": "Daily Intelligence & Strategy Briefing",
+        "bodyType": "collection",
+        "contents": [
+          {
+            "text": "{{11.result}}",
+            "image": {}
+          }
+        ]
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "c3726a4dc66cd05e",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "Reconnect your own account after importing",
+              "data": {
+                "scoped": "true",
+                "connection": "RECONNECT"
+              }
+            }
+          },
+          "expect": {
+            "to": {
+              "mode": "chose",
+              "items": [
+                null
+              ]
+            },
+            "bodyType": {
+              "label": "Collection of contents (text, images, etc.)"
+            },
+            "attachments": {
+              "mode": "chose"
+            },
+            "from": {
+              "mode": "chose"
+            },
+            "cc": {
+              "mode": "chose"
+            },
+            "bcc": {
+              "mode": "chose"
+            },
+            "emailHeaders": {
+              "mode": "chose"
+            },
+            "contents": {
+              "mode": "chose",
+              "items": [
+                {
+                  "image": {
+                    "nested": {
+                      "width": {
+                        "collapsed": true
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "signature": {
+              "mode": "edit"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google-email",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "to",
+            "type": "array",
+            "label": "To",
+            "required": true,
+            "spec": {
+              "type": "email",
+              "label": "Recipient email address",
+              "required": true,
+              "validate": true,
+              "name": "value"
+            }
+          },
+          {
+            "name": "subject",
+            "type": "text",
+            "label": "Subject"
+          },
+          {
+            "name": "bodyType",
+            "type": "select",
+            "label": "Body type",
+            "required": true,
+            "validate": {
+              "enum": [
+                "rawHtml",
+                "collection"
+              ]
+            }
+          },
+          {
+            "name": "attachments",
+            "type": "array",
+            "label": "Attachments",
+            "spec": {
+              "spec": [
+                {
+                  "name": "filename",
+                  "type": "filename",
+                  "label": "File name",
+                  "required": true,
+                  "semantic": "file:name"
+                },
+                {
+                  "name": "data",
+                  "type": "buffer",
+                  "label": "Data",
+                  "required": true,
+                  "semantic": "file:data"
+                }
+              ],
+              "type": "collection",
+              "label": "Attachment",
+              "name": "value"
+            }
+          },
+          {
+            "name": "from",
+            "type": "select",
+            "label": "From"
+          },
+          {
+            "name": "cc",
+            "type": "array",
+            "label": "CC recipients",
+            "spec": {
+              "type": "email",
+              "label": "Recipient email address",
+              "name": "value"
+            }
+          },
+          {
+            "name": "bcc",
+            "type": "array",
+            "label": "BCC recipients",
+            "spec": {
+              "type": "email",
+              "label": "Recipient email address",
+              "name": "value"
+            }
+          },
+          {
+            "name": "emailHeaders",
+            "type": "array",
+            "label": "Additional email headers",
+            "spec": {
+              "spec": [
+                {
+                  "name": "key",
+                  "type": "text",
+                  "label": "Key",
+                  "required": true
+                },
+                {
+                  "name": "value",
+                  "type": "text",
+                  "label": "Value"
+                }
+              ],
+              "type": "collection",
+              "label": "Email header",
+              "name": "value"
+            }
+          },
+          {
+            "name": "contents",
+            "type": "array",
+            "label": "Body contents",
+            "spec": {
+              "spec": [
+                {
+                  "name": "text",
+                  "type": "text",
+                  "label": "Text"
+                },
+                {
+                  "name": "image",
+                  "spec": [
+                    {
+                      "name": "filename",
+                      "type": "filename",
+                      "label": "File name",
+                      "semantic": "file:name"
+                    },
+                    {
+                      "name": "data",
+                      "type": "buffer",
+                      "label": "Data",
+                      "semantic": "file:data"
+                    },
+                    {
+                      "name": "width",
+                      "type": "uinteger",
+                      "label": "Width"
+                    },
+                    {
+                      "name": "height",
+                      "type": "uinteger",
+                      "label": "Height"
+                    }
+                  ],
+                  "type": "collection",
+                  "label": "Image"
+                }
+              ],
+              "type": "collection",
+              "label": "Content",
+              "name": "value"
+            }
+          },
+          {
+            "name": "signature",
+            "type": "select",
+            "label": "Signature content"
+          }
+        ],
+        "advanced": true
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu1.make.com",
+    "notes": []
+  }
+}
